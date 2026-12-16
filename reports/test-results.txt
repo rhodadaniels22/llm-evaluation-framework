@@ -1,0 +1,53 @@
+test_gate_exit (test_framework.CliTests.test_gate_exit) ... ok
+test_live_requires_opt_in (test_framework.CliTests.test_live_requires_opt_in) ... ok
+test_missing_dataset (test_framework.CliTests.test_missing_dataset) ... ok
+test_report_written (test_framework.CliTests.test_report_written) ... ok
+test_bad_metric (test_framework.DatasetTests.test_bad_metric) ... ok
+test_boolean_threshold (test_framework.DatasetTests.test_boolean_threshold) ... ok
+test_duplicate_ids (test_framework.DatasetTests.test_duplicate_ids) ... ok
+test_duplicate_json_keys (test_framework.DatasetTests.test_duplicate_json_keys) ... ok
+test_empty_dataset (test_framework.DatasetTests.test_empty_dataset) ... ok
+test_fingerprint_changes (test_framework.DatasetTests.test_fingerprint_changes) ... ok
+test_fingerprint_stable (test_framework.DatasetTests.test_fingerprint_stable) ... ok
+test_invalid_expected (test_framework.DatasetTests.test_invalid_expected) ... ok
+test_load (test_framework.DatasetTests.test_load) ... ok
+test_nonfinite_json (test_framework.DatasetTests.test_nonfinite_json) ... ok
+test_exact_normalization (test_framework.MetricTests.test_exact_normalization) ... ok
+test_exact_wrong (test_framework.MetricTests.test_exact_wrong) ... ok
+test_f1_disjoint (test_framework.MetricTests.test_f1_disjoint) ... ok
+test_f1_repeated_tokens (test_framework.MetricTests.test_f1_repeated_tokens) ... ok
+test_json_duplicate (test_framework.MetricTests.test_json_duplicate) ... ok
+test_json_extra_key (test_framework.MetricTests.test_json_extra_key) ... ok
+test_json_invalid (test_framework.MetricTests.test_json_invalid) ... ok
+test_json_key_order (test_framework.MetricTests.test_json_key_order) ... ok
+test_json_strict_type (test_framework.MetricTests.test_json_strict_type) ... ok
+test_phrase_boundary (test_framework.MetricTests.test_phrase_boundary) ... ok
+test_phrase_partial (test_framework.MetricTests.test_phrase_partial) ... ok
+test_anthropic (test_framework.ProviderTests.test_anthropic) ... ok
+test_empty (test_framework.ProviderTests.test_empty) ... ok
+test_gemini (test_framework.ProviderTests.test_gemini) ... ok
+test_invalid_response (test_framework.ProviderTests.test_invalid_response) ... ok
+test_missing_key (test_framework.ProviderTests.test_missing_key) ... ok
+test_missing_replay (test_framework.ProviderTests.test_missing_replay) ... ok
+test_no_retry_permanent (test_framework.ProviderTests.test_no_retry_permanent) ... ok
+test_openai (test_framework.ProviderTests.test_openai) ... ok
+test_response_usage_type (test_framework.ProviderTests.test_response_usage_type) ... ok
+test_retry (test_framework.ProviderTests.test_retry) ... ok
+test_truncated (test_framework.ProviderTests.test_truncated) ... ok
+test_baseline_rate (test_framework.RunnerTests.test_baseline_rate) ... ok
+test_candidate_rate (test_framework.RunnerTests.test_candidate_rate) ... ok
+test_case_mismatch (test_framework.RunnerTests.test_case_mismatch) ... ok
+test_different_dataset (test_framework.RunnerTests.test_different_dataset) ... ok
+test_error_denominator (test_framework.RunnerTests.test_error_denominator) ... ok
+test_improvement (test_framework.RunnerTests.test_improvement) ... ok
+test_missing_usage (test_framework.RunnerTests.test_missing_usage) ... ok
+test_nan_gate (test_framework.RunnerTests.test_nan_gate) ... ok
+test_opt_in_output (test_framework.RunnerTests.test_opt_in_output) ... ok
+test_redaction (test_framework.RunnerTests.test_redaction) ... ok
+test_regression (test_framework.RunnerTests.test_regression) ... ok
+test_tag_summary (test_framework.RunnerTests.test_tag_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.026s
+
+OK
