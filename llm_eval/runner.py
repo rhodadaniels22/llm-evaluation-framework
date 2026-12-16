@@ -52,3 +52,10 @@ def summarize(rows):
             'by_tag':{k:{'total':len(v),'pass_rate':sum(v)/len(v)} for k,v in sorted(groups.items())}}
 
 
+def gate(report, *, min_pass_rate=.8, max_errors=0):
+    if not math.isfinite(min_pass_rate) or not 0 <= min_pass_rate <= 1 or max_errors < 0:
+        raise ValueError('invalid gate limits')
+    summary = report['summary']
+    return summary['pass_rate'] >= min_pass_rate and summary['error'] <= max_errors
+
+
