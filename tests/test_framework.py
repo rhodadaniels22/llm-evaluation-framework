@@ -47,3 +47,16 @@ class DatasetTests(unittest.TestCase):
     def test_invalid_expected(self):
         with self.assertRaises(ValueError): self.modify(lambda d:d['cases'][0].update(expected=[]))
 
+class MetricTests(unittest.TestCase):
+    def test_exact_normalization(self): self.assertEqual(score(case('exact_match','Tokyo'), '  TOKYO\n'),1)
+    def test_exact_wrong(self): self.assertEqual(score(case('exact_match','Tokyo'),'Kyoto'),0)
+    def test_f1_repeated_tokens(self): self.assertAlmostEqual(score(case('token_f1','a a b'),'a b'),.8)
+    def test_f1_disjoint(self): self.assertEqual(score(case('token_f1','a'),'b'),0)
+    def test_phrase_boundary(self): self.assertEqual(score(case('contains_all',['cat']),'concatenate'),0)
+    def test_phrase_partial(self): self.assertEqual(score(case('contains_all',['red fox','blue sky']),'Red fox'),.5)
+    def test_json_key_order(self): self.assertEqual(score(case('json_contract',{'a':1,'b':False}),' {"b": false, "a": 1} '),1)
+    def test_json_strict_type(self): self.assertEqual(score(case('json_contract',{'a':1}),' {"a": true} '),0)
+    def test_json_extra_key(self): self.assertEqual(score(case('json_contract',{'a':1}),' {"a":1,"b":2} '),0)
+    def test_json_invalid(self): self.assertEqual(score(case('json_contract',{'a':1}),'not json'),0)
+    def test_json_duplicate(self): self.assertEqual(score(case('json_contract',{'a':1}),' {"a":0,"a":1} '),0)
+
