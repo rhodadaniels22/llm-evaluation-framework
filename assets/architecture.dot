@@ -1,0 +1,21 @@
+digraph evaluation {
+ graph [bgcolor="#0d1b2e", pad="0.35", nodesep="0.35", ranksep="0.45", rankdir=TB, label="LLM EVALUATION FRAMEWORK\nOffline-first reference architecture", labelloc=t, fontsize=22, fontname="DejaVu Sans", fontcolor="#e5f3ff"];
+ node [shape=box, style="rounded,filled", color="#397a9a", fillcolor="#162d45", fontcolor="#e5f3ff", fontname="DejaVu Sans", fontsize=12, margin="0.22,0.13"];
+ edge [color="#65a9c8", fontcolor="#a4c5d9", fontname="DejaVu Sans", fontsize=10, arrowsize=.65];
+ dataset [label="Versioned dataset\nCases · thresholds · tags"];
+ validator [label="Dataset validation\nSHA-256 fingerprint"];
+ runner [label="Evaluation runner\nExecution · timing · status", fillcolor="#174b60", color="#38c9cb"];
+ replay [label="Replay provider\nLocal response fixtures"];
+ live [label="REST adapters\nOpenAI · Claude · Gemini"];
+ score [label="Deterministic metrics\nExact match · F1 · phrases · JSON"];
+ report [label="Structured report\nPass / fail / error · latency · usage"];
+ baseline [label="Baseline report"];
+ gate [label="Quality & regression gates\nExit code 0 / 1", fillcolor="#174b60", color="#38c9cb"];
+ dataset -> validator -> runner;
+ {rank=same; replay; runner; live;}
+ runner -> replay [dir=both, label="offline"];
+ runner -> live [dir=both, label="opt-in"];
+ runner -> score -> report -> gate;
+ baseline -> gate;
+ {rank=same; baseline; report;}
+}
