@@ -59,3 +59,28 @@ def gate(report, *, min_pass_rate=.8, max_errors=0):
     return summary['pass_rate'] >= min_pass_rate and summary['error'] <= max_errors
 
 
+def compare(baseline, candidate, *, max_drop=0.0):
+    if not math.isfinite(max_drop) or not 0 <= max_drop <= 1:
+        raise ValueError('max drop must be between zero and one')
+    for key in ('schema_version','framework_version','dataset_sha256'):
+        if baseline[key] != candidate[key]:
+            raise ValueError(f'incomparable reports: {key}')
+    def index(report):
+        rows = report['cases']
+        indexed = {r['id']:r for r in rows}
+        if len(indexed) != len(rows) or not rows:
+            raise ValueError('invalid case IDs')
+        for r in rows:
+            if r['status'] not in ('pass','fail','error'):
+                raise ValueError('invalid case status')
+        return indexed
+    a,b = index(baseline),index(candidate)
+    if a.keys() != b.keys() or any((a[k]['metric'],a[k]['threshold']) != (b[k]['metric'],b[k]['threshold']) for k in a):
+        raise ValueError('incomparable case contracts')
+    old = sum(r['status']=='pass' for r in a.values())/len(a)
+    new = sum(r['status']=='pass' for r in b.values())/len(b)
+    errors = sum(r['status']=='error' for r in b.values())
+    return {'baseline_pass_rate':old,'candidate_pass_rate':new,'delta':new-old,
+            'regressions':[k for k in sorted(a) if a[k]['status']=='pass' and b[k]['status']!='pass'],
+            'improvements':[k for k in sorted(a) if a[k]['status']!='pass' and b[k]['status']=='pass'],
+            'candidate_errors':errors,'gate_passed':new-old >= -max_drop-1e-12 and errors==0}
