@@ -1,0 +1,12 @@
+{
+  "math": "54",
+  "capital": "Kyoto",
+  "sql": "WHERE",
+  "http": "404",
+  "python": "def",
+  "summary": "cache expired; fresh record fetched",
+  "concept": "retries and timeouts",
+  "json": "{\"category\": \"billing\", \"urgent\": false}",
+  "json2": "{\"count\": 3, \"items\": [\"a\",\"b\",\"c\"]}",
+  "policy": "UNKNOWN"
+}
