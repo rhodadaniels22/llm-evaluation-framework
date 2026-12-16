@@ -143,3 +143,20 @@ class RunnerTests(unittest.TestCase):
     def test_nan_gate(self):
         with self.assertRaises(ValueError): gate(self.base,min_pass_rate=float('nan'))
 
+class CliTests(unittest.TestCase):
+    def run_quiet(self,args):
+        with redirect_stdout(StringIO()),redirect_stderr(StringIO()): return main(args)
+    def test_report_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'result.json'
+            code=self.run_quiet(['run','--dataset',str(EX/'dataset.json'),'--fixtures',str(EX/'baseline.json'),'--output',str(path)])
+            self.assertEqual(code,0); self.assertTrue(json.loads(path.read_text())['gate']['passed'])
+    def test_gate_exit(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_quiet(['run','--dataset',str(EX/'dataset.json'),'--fixtures',str(EX/'baseline.json'),'--output',str(Path(d)/'r.json'),'--min-pass-rate','1']),1)
+    def test_live_requires_opt_in(self):
+        self.assertEqual(self.run_quiet(['run','--dataset',str(EX/'dataset.json'),'--provider','openai','--model','x','--output','unused.json']),2)
+    def test_missing_dataset(self):
+        self.assertEqual(self.run_quiet(['run','--dataset','not-present.json','--output','unused.json']),2)
+
+if __name__=='__main__': unittest.main()
