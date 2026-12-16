@@ -1,0 +1,118 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "math",
+      "prompt": "What is 7 times 8? Return only the number.",
+      "expected": "56",
+      "metric": "exact_match",
+      "tags": [
+        "reasoning"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "capital",
+      "prompt": "What is the capital of Japan? Return only the city.",
+      "expected": "Tokyo",
+      "metric": "exact_match",
+      "tags": [
+        "knowledge"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "sql",
+      "prompt": "Which SQL clause filters grouped results? Return only the clause.",
+      "expected": "HAVING",
+      "metric": "exact_match",
+      "tags": [
+        "engineering"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "http",
+      "prompt": "Which HTTP status code indicates Not Found? Return only the number.",
+      "expected": "404",
+      "metric": "exact_match",
+      "tags": [
+        "engineering"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "python",
+      "prompt": "Name the Python keyword that defines a function. Return only the keyword.",
+      "expected": "def",
+      "metric": "exact_match",
+      "tags": [
+        "engineering"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "summary",
+      "prompt": "Summarize: The cache expired and a fresh record was fetched.",
+      "expected": "cache expired fresh record fetched",
+      "metric": "token_f1",
+      "tags": [
+        "language"
+      ],
+      "threshold": 0.75
+    },
+    {
+      "id": "concept",
+      "prompt": "Name two properties of a reliable API client: retries and timeouts.",
+      "expected": [
+        "retries",
+        "timeouts"
+      ],
+      "metric": "contains_all",
+      "tags": [
+        "engineering"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "json",
+      "prompt": "Return only JSON with category billing and urgent false.",
+      "expected": {
+        "category": "billing",
+        "urgent": false
+      },
+      "metric": "json_contract",
+      "tags": [
+        "structured"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "json2",
+      "prompt": "Return only JSON with count 3 and items [\"a\",\"b\",\"c\"].",
+      "expected": {
+        "count": 3,
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "metric": "json_contract",
+      "tags": [
+        "structured"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "policy",
+      "prompt": "If a requested fact is not in the supplied document, answer exactly UNKNOWN. Document: no facts. Question: What is the invoice amount?",
+      "expected": "UNKNOWN",
+      "metric": "exact_match",
+      "tags": [
+        "instruction"
+      ],
+      "threshold": 1
+    }
+  ]
+}
