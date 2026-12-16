@@ -116,3 +116,30 @@ class ProviderTests(unittest.TestCase):
     def test_empty(self):
         with self.assertRaises(ProviderError): Response('  ')
 
+class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.ds=load_dataset(EX/'dataset.json')
+        self.base=evaluate(self.ds,ReplayProvider(EX/'baseline.json'))
+        self.candidate=evaluate(self.ds,ReplayProvider(EX/'candidate.json'))
+    def test_baseline_rate(self): self.assertEqual(self.base['summary']['pass_rate'],.8)
+    def test_candidate_rate(self): self.assertEqual(self.candidate['summary']['pass_rate'],1)
+    def test_missing_usage(self): self.assertIsNone(self.base['summary']['input_tokens'])
+    def test_redaction(self): self.assertNotIn('output',self.base['cases'][0])
+    def test_opt_in_output(self): self.assertIn('output',evaluate(self.ds,ReplayProvider(EX/'candidate.json'),include_outputs=True)['cases'][0])
+    def test_error_denominator(self):
+        p=ReplayProvider(EX/'candidate.json'); p.rows.pop('math')
+        r=evaluate(self.ds,p); self.assertEqual(r['summary']['pass_rate'],.9); self.assertEqual(r['summary']['error'],1); self.assertFalse(gate(r))
+    def test_tag_summary(self): self.assertEqual(self.base['summary']['by_tag']['structured']['pass_rate'],.5)
+    def test_improvement(self): self.assertEqual(compare(self.base,self.candidate)['improvements'],['json2','policy'])
+    def test_regression(self):
+        r=evaluate(self.ds,ReplayProvider(EX/'regressed.json')); c=compare(self.candidate,r)
+        self.assertFalse(c['gate_passed']); self.assertEqual(c['regressions'],['capital','math','sql'])
+    def test_different_dataset(self):
+        r=copy.deepcopy(self.candidate); r['dataset_sha256']='other'
+        with self.assertRaises(ValueError): compare(self.base,r)
+    def test_case_mismatch(self):
+        r=copy.deepcopy(self.candidate); r['cases'].pop()
+        with self.assertRaises(ValueError): compare(self.base,r)
+    def test_nan_gate(self):
+        with self.assertRaises(ValueError): gate(self.base,min_pass_rate=float('nan'))
+
