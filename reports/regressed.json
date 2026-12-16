@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "framework_version": "1.0.0",
+  "created_at": "2026-12-15T21:24:10.100624+00:00",
+  "dataset_version": "1.0",
+  "dataset_sha256": "547aa4f9ff4f4532e6f6fae68e6bf7ea706fc4b40c3d38b647ed5d0443d19c2c",
+  "provider": "replay",
+  "model": "regressed",
+  "summary": {
+    "total": 10,
+    "pass": 7,
+    "fail": 3,
+    "error": 0,
+    "pass_rate": 0.7,
+    "mean_score_all": 0.7,
+    "mean_latency_ms": 0.027,
+    "p95_latency_ms": 0.17,
+    "input_tokens": null,
+    "output_tokens": null,
+    "by_tag": {
+      "engineering": {
+        "total": 4,
+        "pass_rate": 0.75
+      },
+      "instruction": {
+        "total": 1,
+        "pass_rate": 1.0
+      },
+      "knowledge": {
+        "total": 1,
+        "pass_rate": 0.0
+      },
+      "language": {
+        "total": 1,
+        "pass_rate": 1.0
+      },
+      "reasoning": {
+        "total": 1,
+        "pass_rate": 0.0
+      },
+      "structured": {
+        "total": 2,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "math",
+      "metric": "exact_match",
+      "threshold": 1.0,
+      "tags": [
+        "reasoning"
+      ],
+      "status": "fail",
+      "score": 0.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "2fca346db656187102ce806ac732e06a62df0dbb2829e511a770556d398e1a6e",
+      "latency_ms": 0.016
+    },
+    {
+      "id": "capital",
+      "metric": "exact_match",
+      "threshold": 1.0,
+      "tags": [
+        "knowledge"
+      ],
+      "status": "fail",
+      "score": 0.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "d2e84058c20a36430329a99366cf3611c964c765a8b914c43ff79f9a54d71799",
+      "latency_ms": 0.009
+    },
+    {
+      "id": "sql",
+      "metric": "exact_match",
+      "threshold": 1.0,
+      "tags": [
+        "engineering"
+      ],
+      "status": "fail",
+      "score": 0.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "b6af395c5020f3f19337172a94b2607d19ef6f8fed2424cf788b0d00b0572264",
+      "latency_ms": 0.005
+    },
+    {
+      "id": "http",
+      "metric": "exact_match",
+      "threshold": 1.0,
+      "tags": [
+        "engineering"
+      ],
+      "status": "pass",
+      "score": 1.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "6b3c238ebcf1f3c07cf0e556faa82c6b8fe96840ff4b6b7e9962a2d855843a0b",
+      "latency_ms": 0.003
+    },
+    {
+      "id": "python",
+      "metric": "exact_match",
+      "threshold": 1.0,
+      "tags": [
+        "engineering"
+      ],
+      "status": "pass",
+      "score": 1.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "cb8379ac2098aa165029e3938a51da0bcecfc008fd6795f401178647f96c5b34",
+      "latency_ms": 0.003
+    },
+    {
+      "id": "summary",
+      "metric": "token_f1",
+      "threshold": 0.75,
+      "tags": [
+        "language"
+      ],
+      "status": "pass",
+      "score": 1.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "89ef379460d11c21368fc449f35009e9257936ecb2d5e7e120d37550a6c819e1",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "concept",
+      "metric": "contains_all",
+      "threshold": 1.0,
+      "tags": [
+        "engineering"
+      ],
+      "status": "pass",
+      "score": 1.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "7406c793c688d3b62b2e7b0c3f1a9f39ff938fede38c1efb30bb8650db86e835",
+      "latency_ms": 0.017
+    },
+    {
+      "id": "json",
+      "metric": "json_contract",
+      "threshold": 1.0,
+      "tags": [
+        "structured"
+      ],
+      "status": "pass",
+      "score": 1.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "d3f6a26fdf960b4346e37ffe44d9e2c59ff8ec242e3a99be75fe485f1809bc41",
+      "latency_ms": 0.02
+    },
+    {
+      "id": "json2",
+      "metric": "json_contract",
+      "threshold": 1.0,
+      "tags": [
+        "structured"
+      ],
+      "status": "pass",
+      "score": 1.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "ebb26782d1cf09598f87004388a19f2e1e9fa83b5619958d3cb59264b708bf8a",
+      "latency_ms": 0.018
+    },
+    {
+      "id": "policy",
+      "metric": "exact_match",
+      "threshold": 1.0,
+      "tags": [
+        "instruction"
+      ],
+      "status": "pass",
+      "score": 1.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "output_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "latency_ms": 0.004
+    }
+  ],
+  "gate": {
+    "min_pass_rate": 0.8,
+    "max_errors": 0,
+    "passed": false
+  }
+}

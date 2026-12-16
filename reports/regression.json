@@ -1,0 +1,13 @@
+{
+  "baseline_pass_rate": 1.0,
+  "candidate_pass_rate": 0.7,
+  "delta": -0.30000000000000004,
+  "regressions": [
+    "capital",
+    "math",
+    "sql"
+  ],
+  "improvements": [],
+  "candidate_errors": 0,
+  "gate_passed": false
+}
