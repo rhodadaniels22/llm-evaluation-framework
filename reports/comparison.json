@@ -1,0 +1,12 @@
+{
+  "baseline_pass_rate": 0.8,
+  "candidate_pass_rate": 1.0,
+  "delta": 0.19999999999999996,
+  "regressions": [],
+  "improvements": [
+    "json2",
+    "policy"
+  ],
+  "candidate_errors": 0,
+  "gate_passed": true
+}
