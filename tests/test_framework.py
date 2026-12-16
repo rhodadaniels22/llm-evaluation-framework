@@ -60,3 +60,59 @@ class MetricTests(unittest.TestCase):
     def test_json_invalid(self): self.assertEqual(score(case('json_contract',{'a':1}),'not json'),0)
     def test_json_duplicate(self): self.assertEqual(score(case('json_contract',{'a':1}),' {"a":0,"a":1} '),0)
 
+class ProviderTests(unittest.TestCase):
+    def build(self,name,data):
+        calls=[]
+        def transport(*args):
+            calls.append(args); return data
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'test','ANTHROPIC_API_KEY':'test','GEMINI_API_KEY':'test'}):
+            p=RestProvider(name,'example-model',transport=transport)
+        return p,calls
+    def test_openai(self):
+        p,calls=self.build('openai',{'choices':[{'message':{'content':'yes'},'finish_reason':'stop'}],'usage':{'prompt_tokens':5,'completion_tokens':2}})
+        self.assertEqual(p.generate(case('exact_match','yes')),Response('yes',5,2))
+        self.assertEqual(calls[0][2]['messages'][0]['content'],'test prompt')
+        self.assertTrue(calls[0][0].endswith('/chat/completions'))
+    def test_anthropic(self):
+        p,calls=self.build('anthropic',{'content':[{'type':'text','text':'yes'}],'usage':{'input_tokens':4,'output_tokens':1},'stop_reason':'end_turn'})
+        self.assertEqual(p.generate(case('exact_match','yes')),Response('yes',4,1))
+        self.assertIn('anthropic-version',calls[0][1])
+    def test_gemini(self):
+        p,calls=self.build('gemini',{'candidates':[{'content':{'parts':[{'text':'private','thought':True},{'text':'yes'}]},'finishReason':'STOP'}],'usageMetadata':{'promptTokenCount':4,'candidatesTokenCount':1}})
+        self.assertEqual(p.generate(case('exact_match','yes')),Response('yes',4,1))
+        self.assertIn('x-goog-api-key',calls[0][1])
+        self.assertNotIn('test',calls[0][0])
+    def test_invalid_response(self):
+        p,_=self.build('openai',{})
+        with self.assertRaises(ProviderError): p.generate(case('exact_match','yes'))
+    def test_truncated(self):
+        p,_=self.build('openai',{'choices':[{'message':{'content':'yes'},'finish_reason':'length'}]})
+        with self.assertRaises(ProviderError): p.generate(case('exact_match','yes'))
+    def test_missing_key(self):
+        with patch.dict(os.environ,{},clear=True):
+            with self.assertRaises(ValueError): RestProvider('openai','model')
+    def test_missing_replay(self):
+        with self.assertRaises(ProviderError): ReplayProvider(EX/'baseline.json').generate(case('exact_match','yes'))
+    def test_retry(self):
+        p,_=self.build('openai',{})
+        p.retries=1; p.sleep=lambda n:None
+        attempts=[]
+        def transport(*a):
+            attempts.append(1)
+            if len(attempts)==1: raise ProviderError('http_429',True)
+            return {'choices':[{'message':{'content':'yes'}}]}
+        p.transport=transport
+        self.assertEqual(p.generate(case('exact_match','yes')).text,'yes')
+        self.assertEqual(len(attempts),2)
+    def test_no_retry_permanent(self):
+        p,_=self.build('openai',{}); p.retries=2; attempts=[]
+        def transport(*a):
+            attempts.append(1); raise ProviderError('http_401')
+        p.transport=transport
+        with self.assertRaises(ProviderError): p.generate(case('exact_match','yes'))
+        self.assertEqual(len(attempts),1)
+    def test_response_usage_type(self):
+        with self.assertRaises(ProviderError): Response('yes',True)
+    def test_empty(self):
+        with self.assertRaises(ProviderError): Response('  ')
+
